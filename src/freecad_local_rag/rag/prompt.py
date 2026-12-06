@@ -49,13 +49,13 @@ USER_PROMPT = PromptTemplate(
 
 
 JUDGE_TEMPLATE = """Du bist ein strenger Evaluator für eine deutschsprachige
-KI-Assistenz zum Linux-Umstieg. Bewerte die Antwort der Assistenz im
+KI-Assistenz für die CAD-Software FreeCAD. Bewerte die Antwort der Assistenz im
 Vergleich zur Referenzantwort nach drei Kriterien auf einer Skala von 1
 (sehr schlecht) bis 5 (ausgezeichnet):
 
   - Relevanz:       Beantwortet die Antwort die gestellte Frage?
   - Korrektheit:    Stimmen die fachlichen Aussagen mit der Referenz überein?
-  - Verständlichkeit: Ist die Antwort für Linux-Einsteiger:innen klar formuliert?
+  - Verständlichkeit: Ist die Antwort für Anwender:innen mit CAD-Grundkenntnissen klar formuliert?
 
 Gib das Ergebnis als JSON-Objekt zurück, exakt im folgenden Format und
 ohne weiteren Text:
