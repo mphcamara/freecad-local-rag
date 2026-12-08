@@ -1,0 +1,29 @@
+# Lokaler RAG-Stack (kein Cloud-Backend, kein OpenAI).
+# Generation: Ollama + Gemma 2.  Embeddings: BAAI/bge-m3 via HuggingFace.
+# Vector Store: persistentes Chroma auf der Platte.
+
+# LangChain Kernpakete
+langchain-core>=0.3.15
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.2
+langchain-chroma>=0.1.4
+
+# Lokale Backends
+langchain-ollama>=0.2.0
+langchain-huggingface>=0.1.0
+sentence-transformers>=3.0.0
+
+# PDF-Konvertierung (für Ingestion)
+pymupdf4llm>=0.0.17
+
+# Web-Scraping (für ingest/sources/ubuntuusers_de/scrape.py)
+requests>=2.31
+beautifulsoup4>=4.12
+markdownify>=0.11
+
+# Konfiguration
+pyyaml>=6.0
+pydantic>=2.7
+
+# Evaluation
+numpy>=1.26
