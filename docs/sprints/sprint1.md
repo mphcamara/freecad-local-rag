@@ -22,4 +22,4 @@ The version originally planned was `gemma2:9b` from the LinuxLLMGuidance. On Apr
 | **Local Capabilities** | Text, vision, audio, thinking mode, native system prompt & tool calling | Text only (no native system role or multimodal support) |
 
 
-decision:
+decision: gemma4:e4b
