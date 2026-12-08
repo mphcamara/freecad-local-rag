@@ -40,3 +40,9 @@ eval:
   output_dir: "./eval/results"
   # Deterministische Läufe für die Evaluation.
   judge_temperature: 0.0
+
+  freecad:
+  target_version: "26.3"
+  context:
+    max_objects: 30          # Obergrenze für Objekte im Kontext-Block
+    include_errors: true     # letzte Fehlermeldung mitschicken
