@@ -14,7 +14,6 @@ embeddings:
   provider: "huggingface"
   # Multilingual (de + en). Notwendig, weil Quellen englisch und deutsch sind.
   model: "BAAI/bge-m3"
-  #model: "gemma4:e4b"
   device: "cpu"
   normalize: true
 
