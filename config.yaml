@@ -4,8 +4,7 @@
 llm:
   provider: "ollama"
   # Sprint 0 entscheidet 9b vs 2b je nach Testrechner-Hardware.
-  model: "gemma2:9b-instruct-q4_K_M"
-  #model: "gemma4:e4b"
+  model: "gemma4:e4b"
   base_url: "http://localhost:11434"
   temperature: 0.2
   num_ctx: 4096
@@ -35,8 +34,7 @@ sources_dir: "./ingest/sources"
 
 eval:
   dataset: "./eval/dataset.yaml"
-  judge_model: "gemma2:9b-instruct-q4_K_M"
-  #judge_model: "gemma4:e4b"
+  judge_model: "gemma4:e4b"
   output_dir: "./eval/results"
   # Deterministische Läufe für die Evaluation.
   judge_temperature: 0.0
