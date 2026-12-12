@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import sys
 
-from rag.pipeline import RAGPipeline
+from freecad_local_rag.rag.pipeline import RAGPipeline
 
 
 BANNER = """FreeCAD-Guidance — lokale KI-Assistenz
