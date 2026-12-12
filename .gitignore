@@ -1,3 +1,19 @@
+# Umgebung / Python
 .venv/
 __pycache__/
+*.egg-info/
+build/
+dist/
+
+# Caches
 .cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Generierte Dateien
+chroma_db/
+eval/results/
+
+# macOS
+.DS_Store
