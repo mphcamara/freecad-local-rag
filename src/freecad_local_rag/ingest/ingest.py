@@ -34,7 +34,7 @@ from langchain_text_splitters import (
 # Erlaube das Skript per `python ingest/ingest.py` und per `python -m ingest.ingest`
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from config import load_config  # noqa: E402
+from freecad_local_rag.config import load_config  # noqa: E402
 
 
 HEADERS = [("#", "h1"), ("##", "h2"), ("###", "h3")]

@@ -30,7 +30,7 @@ retrieval:
   search_type: "mmr"
   mmr_lambda: 0.5
 
-sources_dir: "./data/source"
+sources_dir: "./data/sources"
 
 eval:
   dataset: "./eval/dataset.yaml"

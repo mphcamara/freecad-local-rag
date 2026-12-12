@@ -53,6 +53,14 @@ class EvalConfig(BaseModel):
     output_dir: Path
     judge_temperature: float = 0.0
 
+class FreeCADContextConfig(BaseModel):
+    max_objects: int = 30
+    include_errors: bool = True
+
+class FreeCADConfig(BaseModel):
+    target_version: str = "26.3"
+    context: FreeCADContextConfig = Field(default_factory=FreeCADContextConfig)
+
 
 class Config(BaseModel):
     llm: LLMConfig
@@ -62,6 +70,7 @@ class Config(BaseModel):
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     sources_dir: Path
     eval: EvalConfig
+    freecad: FreeCADConfig = Field(default_factory=FreeCADConfig)
 
     @property
     def chroma_dir(self) -> Path:
@@ -91,6 +100,3 @@ def load_config(path: Path | None = None) -> Config:
     with open(cfg_path, "r", encoding="utf-8") as fh:
         raw = yaml.safe_load(fh)
     return Config.model_validate(raw)
-
-class FreeCADConfig(BaseModel):
-    target_version: str = "26.3" # müsste die aktuellste stabile Version sein
