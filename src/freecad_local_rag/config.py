@@ -12,7 +12,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 
-SYSTEM_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parents[2]
 
 
 class LLMConfig(BaseModel):
@@ -82,12 +82,12 @@ class Config(BaseModel):
 
 def _abs(p: Path) -> Path:
     p = Path(p)
-    return p if p.is_absolute() else (SYSTEM_DIR / p).resolve()
+    return p if p.is_absolute() else (ROOT_DIR / p).resolve()
 
 
 @lru_cache(maxsize=1)
 def load_config(path: Path | None = None) -> Config:
-    cfg_path = path or (SYSTEM_DIR / "config.yaml")
+    cfg_path = path or (ROOT_DIR / "config.yaml")
     with open(cfg_path, "r", encoding="utf-8") as fh:
         raw = yaml.safe_load(fh)
     return Config.model_validate(raw)

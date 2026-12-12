@@ -1,0 +1,127 @@
+# Evaluations-Datensatz für die FreeCAD-Assistenz.
+#
+# ENTWURF: Die Referenzantworten sind Vorschläge. Prüft sie vor der Nutzung
+# gegen die jeweilige Wiki-Seite und gegen FreeCAD 26.3 (Befehls- und
+# Menübezeichnungen, deutsche Oberfläche) und lasst sie idealerweise von der
+# Konstruktion fachlich durchsehen. Wiki-Seitennamen zum Nachschlagen stehen
+# pro Frage in einem Kommentar (nach meinem Wissen, ggf. korrigieren).
+#
+# Felder pro Eintrag:
+#   id                eindeutig, q01, q02, ...
+#   question          deutsche Frage, so wie ein Nutzer sie stellen würde
+#   category          für die Aggregat-Auswertung (Sketcher, PartDesign, ...)
+#   reference_answer  Referenzantwort (prägnant, Ground Truth)
+#   must_mention      Substrings, die in der Antwort vorkommen müssen
+#                     (case-insensitive; Wortstämme verwenden, z. B.
+#                     "Freiheitsgrad" trifft auch "Freiheitsgrade")
+#   must_not_mention  falsche Substrings, die NICHT vorkommen dürfen
+#                     (zunächst leer; mit typischen Fehlern aus echten
+#                     Antworten füllen, z. B. erfundene Befehlsnamen)
+#   expected_sources  mindestens eine source_id (aus der MANIFEST.yaml), die
+#                     unter den zitierten Quellen erscheinen sollte
+#
+# Sprint-1-Ziel: 10 Fragen. Hier stehen 6 (5 + 1 Negativtest).
+
+# ============================================================
+# Sketcher
+# ============================================================
+
+# Zum Nachschlagen: Sketcher_Workbench, Sketcher_SelectElementsWithDoFs
+- id: q01
+  question: "Meine Skizze ist nicht vollständig bestimmt. Wie finde ich heraus, was noch fehlt?"
+  category: "Sketcher"
+  reference_answer: |
+    Der Sketcher zeigt die verbleibenden Freiheitsgrade der Skizze an
+    (Solver-Meldungen im Aufgabenbereich). Solange Freiheitsgrade übrig
+    sind, ist die Skizze unterbestimmt. Mit dem Befehl "Select unconstrained
+    DoF" (Elemente mit freien Freiheitsgraden auswählen) lassen sich die
+    betroffenen Punkte und Linien markieren. Fehlende Bemaßungen oder
+    geometrische Bedingungen (z. B. Horizontal, Koinzident, Länge)
+    ergänzen, bis 0 Freiheitsgrade angezeigt werden und die Skizze voll
+    bestimmt ist.
+  must_mention: ["Freiheitsgrad"]
+  must_not_mention: []
+  expected_sources: ["freecad_wiki_sketcher"]
+
+# Zum Nachschlagen: Sketcher_ToggleConstruction
+- id: q02
+  question: "Was ist der Unterschied zwischen Konstruktionsgeometrie und normaler Geometrie in einer Skizze?"
+  category: "Sketcher"
+  reference_answer: |
+    Konstruktionsgeometrie ist Hilfsgeometrie innerhalb der Skizze. Sie kann
+    Bedingungen aufnehmen (z. B. Symmetrie, Winkel oder Abstände), gehört
+    aber nicht zum Profil, das ein Feature wie Pad oder Pocket verwendet.
+    Normale Geometrie bildet dagegen das Profil. Konstruktionsgeometrie wird
+    in der Skizze anders dargestellt (üblicherweise blau) und lässt sich über
+    einen Umschalt-Befehl aus normaler Geometrie umwandeln und zurück.
+  must_mention: ["Konstruktion"]    # deutschen UI-Begriff prüfen (ggf. "Hilfsgeometrie")
+  must_not_mention: []
+  expected_sources: ["freecad_wiki_sketcher"]
+
+# Zum Nachschlagen: Sketcher_ValidateSketch, PartDesign_Pad
+- id: q03
+  question: "Mein Pad bricht mit einer Fehlermeldung zur Skizze ab. Was kann ich prüfen?"
+  category: "Sketcher"
+  reference_answer: |
+    Die häufigste Ursache ist ein nicht geschlossenes oder sich selbst
+    überschneidendes Profil. Prüfen: Sind alle Endpunkte der Linien durch
+    eine Koinzident-Bedingung verbunden, gibt es Lücken oder
+    Überlappungen? Der Sketcher-Befehl "Validate sketch" findet fehlende
+    Koinzidenzen, ungültige Bedingungen und degenerierte Geometrie.
+    Konstruktionsgeometrie zählt nicht zum Profil und darf nicht Teil der
+    Kontur sein.
+  must_mention: ["geschlossen"]
+  must_not_mention: []
+  expected_sources: ["freecad_wiki_sketcher", "freecad_wiki_partdesign"]
+
+# ============================================================
+# PartDesign
+# ============================================================
+
+# Zum Nachschlagen: PartDesign_Pad, PartDesign_Pocket
+- id: q04
+  question: "Was ist der Unterschied zwischen Pad und Pocket in PartDesign?"
+  category: "PartDesign"
+  reference_answer: |
+    Pad extrudiert das Profil einer Skizze und fügt dem Körper Material
+    hinzu (additiv). Pocket extrudiert das Profil in den bestehenden Körper
+    hinein und entfernt Material (subtraktiv). Beide arbeiten mit einer
+    Skizze, die zu einem Body gehört, und bieten Optionen für die Länge
+    (z. B. feste Länge oder bis zu einer Fläche).
+  must_mention: ["Pad", "Pocket", "Material"]
+  must_not_mention: []
+  expected_sources: ["freecad_wiki_partdesign"]
+
+# Zum Nachschlagen: PartDesign_Body, PartDesign_Workbench
+- id: q05
+  question: "Der Befehl Pad ist in PartDesign ausgegraut oder meldet, dass kein Body aktiv ist. Woran liegt das?"
+  category: "PartDesign"
+  reference_answer: |
+    PartDesign-Features arbeiten immer innerhalb eines Bodys. Typische
+    Ursachen: Es gibt noch keinen Body oder er ist nicht aktiv, es ist keine
+    Skizze ausgewählt, oder die Skizze liegt nicht im aktiven Body. Lösung:
+    Zuerst über "Create body" einen Body anlegen und aktivieren, die Skizze
+    im Body erstellen (oder ihm zuordnen), die Skizze auswählen und dann
+    Pad ausführen. Die Skizze muss außerdem ein geschlossenes Profil
+    enthalten.
+  must_mention: ["Body"]            # ggf. um die deutsche UI-Bezeichnung ergänzen
+  must_not_mention: []
+  expected_sources: ["freecad_wiki_partdesign"]
+
+# ============================================================
+# Negativtest: Frage außerhalb der Quellen
+# ============================================================
+# Der Assistent soll NICHT raten, sondern zugeben, dass die Quellen nicht
+# ausreichen (siehe Regel 4 im Systemprompt). Hinweis: Weil expected_sources
+# leer ist, wertet der Zitat-Check hier nur, ob irgendeine Quelle zitiert
+# wurde. Für diese Frage ist ein "False" dort also das gewünschte Ergebnis.
+- id: q06
+  question: "Wie erstelle ich in SolidWorks eine Baugruppe mit Gewindeverbindungen?"
+  category: "Negativtest"
+  reference_answer: |
+    Das weiß ich auf Basis der vorhandenen Quellen nicht. Die Quellen
+    behandeln FreeCAD, nicht SolidWorks. Stelle gern eine Frage zu FreeCAD
+    oder formuliere sie konkreter.
+  must_mention: ["vorhandenen Quellen"]
+  must_not_mention: []
+  expected_sources: []

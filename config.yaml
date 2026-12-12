@@ -30,7 +30,7 @@ retrieval:
   search_type: "mmr"
   mmr_lambda: 0.5
 
-sources_dir: "./ingest/sources"
+sources_dir: "./data/source"
 
 eval:
   dataset: "./eval/dataset.yaml"
@@ -40,7 +40,7 @@ eval:
   judge_temperature: 0.0
 
   freecad:
-  target_version: "26.3"
-  context:
-    max_objects: 30          # Obergrenze für Objekte im Kontext-Block
-    include_errors: true     # letzte Fehlermeldung mitschicken
+    target_version: "26.3"
+    context:
+      max_objects: 30          # Obergrenze für Objekte im Kontext-Block
+      include_errors: true     # letzte Fehlermeldung mitschicken
